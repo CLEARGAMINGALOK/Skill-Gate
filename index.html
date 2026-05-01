@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="skillgate1.png">
+  <title>SkillGate – Royal Freelance Kingdom</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,300&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== AUTH PAGE ===== -->
+  <div id="page-login" class="page active">
+    <div class="login-split">
+
+      <!-- Left branding -->
+      <div class="login-brand">
+        <div class="brand-logo">
+          <span class="crown-icon">♛</span>
+          <span>SkillGate</span>
+        </div>
+        <h1 class="login-headline">
+          <span class="accent-text">Royal</span> Freelance<br/>Kingdom
+        </h1>
+        <p class="login-sub">Enter the royal court of elite talent. Where premium professionals and discerning clients forge extraordinary partnerships.</p>
+        <div class="brand-features">
+          <div class="brand-feature"><span class="bf-icon">🔒</span><span>Secure escrow payments</span></div>
+          <div class="brand-feature"><span class="bf-icon">⭐</span><span>Vetted top talent</span></div>
+          <div class="brand-feature"><span class="bf-icon">💬</span><span>Built-in project chat</span></div>
+          <div class="brand-feature"><span class="bf-icon">🔒</span><span>Budget cap protection</span></div>
+        </div>
+        <div class="login-decorative">
+          <div class="deco-ring ring-1"></div>
+          <div class="deco-ring ring-2"></div>
+          <div class="deco-ring ring-3"></div>
+        </div>
+      </div>
+
+      <!-- Right auth panel -->
+      <div class="login-form-area">
+        <div class="login-card">
+
+          <!-- Tab switcher -->
+          <div class="auth-tabs">
+            <button class="auth-tab active" id="tab-signin" data-tab="signin">Sign In</button>
+            <button class="auth-tab" id="tab-signup" data-tab="signup">Sign Up</button>
+          </div>
+
+          <!-- ── SIGN IN FORM ── -->
+          <div id="form-signin" class="auth-form">
+            <p class="login-card-sub">Welcome back — sign in with your credentials</p>
+
+            <div class="form-group">
+              <label for="login-email">Email</label>
+              <div class="input-icon-wrap">
+                <span class="input-icon">✉</span>
+                <input type="email" id="login-email" placeholder="Enter your email" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="login-password">Password</label>
+              <div class="input-icon-wrap">
+                <span class="input-icon">🔒</span>
+                <input type="password" id="login-password" placeholder="Enter your password" />
+                <button class="eye-btn" id="toggle-pw" tabindex="-1">👁</button>
+              </div>
+            </div>
+
+            <div id="login-error" class="form-error hidden"></div>
+
+            <button class="btn-primary btn-full" id="btn-login">Enter the Kingdom →</button>
+
+            <p class="auth-switch-hint">Don't have an account?
+              <button class="link-btn" id="go-signup">Sign up free</button>
+            </p>
+
+            <div class="demo-divider"><span>DEMO ACCOUNTS</span></div>
+            <div class="demo-accounts">
+              <button class="demo-card" data-email="freelancer@skillgate.com" data-pw="freelancer123">
+                <span class="demo-icon freelancer-icon">♛</span>
+                <div>
+                  <div class="demo-name">Freelancer Demo</div>
+                  <div class="demo-creds">freelancer@skillgate.com</div>
+                </div>
+                <span class="demo-arrow">→</span>
+              </button>
+              <button class="demo-card" data-email="client@skillgate.com" data-pw="client123">
+                <span class="demo-icon client-icon">♛</span>
+                <div>
+                  <div class="demo-name">Client Demo</div>
+                  <div class="demo-creds">client@skillgate.com</div>
+                </div>
+                <span class="demo-arrow">→</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- ── SIGN UP FORM ── -->
+          <div id="form-signup" class="auth-form hidden">
+            <p class="login-card-sub">Create your free account and join the kingdom</p>
+
+            <!-- Role picker -->
+            <div class="role-picker-group">
+              <label class="role-picker-label">I want to join as</label>
+              <div class="role-picker-cards">
+                <button class="role-picker-card active" data-role="freelancer" id="pick-freelancer">
+                  <span class="rpc-icon">💼</span>
+                  <div class="rpc-title">Freelancer</div>
+                  <div class="rpc-desc">Offer my skills &amp; earn</div>
+                  <span class="rpc-check">✓</span>
+                </button>
+                <button class="role-picker-card" data-role="client" id="pick-client">
+                  <span class="rpc-icon">🏢</span>
+                  <div class="rpc-title">Client</div>
+                  <div class="rpc-desc">Hire talent for my projects</div>
+                  <span class="rpc-check">✓</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="reg-name">Full Name</label>
+              <div class="input-icon-wrap">
+                <span class="input-icon">👤</span>
+                <input type="text" id="reg-name" placeholder="e.g. Jane Smith" />
+              </div>
+            </div>
+
+            <!-- Freelancer-only field -->
+            <div class="form-group" id="reg-title-group">
+              <label for="reg-title">Professional Title</label>
+              <div class="input-icon-wrap">
+                <span class="input-icon">🏷</span>
+                <input type="text" id="reg-title" placeholder="e.g. Full-Stack Developer" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="reg-email">Email</label>
+              <div class="input-icon-wrap">
+                <span class="input-icon">✉</span>
+                <input type="email" id="reg-email" placeholder="your@email.com" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="reg-password">Password</label>
+              <div class="input-icon-wrap">
+                <span class="input-icon">🔒</span>
+                <input type="password" id="reg-password" placeholder="Min 6 characters" />
+                <button class="eye-btn" id="toggle-reg-pw" tabindex="-1">👁</button>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="reg-confirm">Confirm Password</label>
+              <div class="input-icon-wrap">
+                <span class="input-icon">🔒</span>
+                <input type="password" id="reg-confirm" placeholder="Repeat password" />
+              </div>
+            </div>
+
+            <div id="signup-error" class="form-error hidden"></div>
+            <div id="signup-success" class="form-success hidden"></div>
+
+            <button class="btn-primary btn-full" id="btn-signup">Create Account →</button>
+
+            <p class="auth-switch-hint">Already have an account?
+              <button class="link-btn" id="go-signin">Sign in</button>
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== APP SHELL ===== -->
+  <div id="page-app" class="page">
+    <aside class="sidebar">
+      <div class="sidebar-top">
+        <div class="sidebar-logo">
+          <span class="crown-icon">♛</span>
+          <span>SkillGate</span>
+        </div>
+        <div id="sidebar-role-badge" class="role-badge"></div>
+        <nav id="sidebar-nav" class="sidebar-nav"></nav>
+      </div>
+      <div class="sidebar-bottom">
+        <div class="theme-toggle-row">
+          <span class="theme-label" id="theme-label">🌙 Dark Mode</span>
+          <button class="theme-toggle-btn" id="btn-theme-toggle" title="Toggle theme">
+            <span class="toggle-track"><span class="toggle-thumb"></span></span>
+          </button>
+        </div>
+        <div class="sidebar-divider"></div>
+        <div class="user-profile">
+          <div class="user-avatar" id="user-avatar-initials">A</div>
+          <div class="user-info">
+            <div class="user-name" id="sidebar-user-name">User</div>
+            <div class="user-role" id="sidebar-user-role">Role</div>
+          </div>
+          <button class="settings-btn" title="Settings">⚙</button>
+        </div>
+        <button class="logout-btn" id="btn-logout"><span>⇥</span> Log out</button>
+      </div>
+    </aside>
+
+    <main class="main-content" id="main-content">
+
+      <!-- FREELANCER: EARNINGS -->
+      <section id="view-earnings" class="view hidden">
+        <div class="view-header"><h1>Earnings</h1></div>
+        <div class="stats-grid four-col">
+          <div class="stat-card"><div class="stat-icon purple">💲</div><div class="stat-label">Available Balance</div><div class="stat-value" id="fl-balance">$0</div></div>
+          <div class="stat-card"><div class="stat-icon blue">🗂</div><div class="stat-label">Active Projects</div><div class="stat-value" id="fl-active-projects">0</div></div>
+          <div class="stat-card"><div class="stat-icon pink">🎁</div><div class="stat-label">Tips Earned</div><div class="stat-value" id="fl-tips">$0</div></div>
+          <div class="stat-card"><div class="stat-icon green">📈</div><div class="stat-label">Total Earned</div><div class="stat-value" id="fl-total-earned">$0</div></div>
+        </div>
+        <div class="card mt-20">
+          <h3 class="card-title">Monthly Progress</h3>
+          <canvas id="earnings-chart" width="800" height="200"></canvas>
+        </div>
+        <div class="two-col-grid mt-20">
+          <div class="card success-rate-card">
+            <div class="success-circle-wrap">
+              <canvas id="success-chart" width="120" height="120"></canvas>
+              <div class="success-text"><span id="success-pct">100%</span></div>
+            </div>
+            <div>
+              <div class="card-title">Success Rate</div>
+              <p class="secondary-text">Based on completed projects and client feedback</p>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-title-row">
+              <span class="star-icon">☆</span>
+              <h3 class="card-title">Client Ratings</h3>
+            </div>
+            <p class="secondary-text">No ratings yet. Complete projects to receive reviews.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- FREELANCER: PORTFOLIO -->
+      <section id="view-portfolio" class="view hidden">
+        <div class="view-header-row">
+          <h1>Portfolio</h1>
+          <button class="btn-primary" id="btn-add-portfolio-project">＋ Add Project</button>
+        </div>
+        <div class="card">
+          <div class="card-title-row">
+            <span class="stat-icon purple small">💲</span>
+            <h3 class="card-title">Set Your Service Rate &amp; Budget Cap</h3>
+          </div>
+          <div class="rate-inputs-grid">
+            <div class="rate-field">
+              <label class="input-sublabel">Hourly Rate</label>
+              <div class="input-row-inline">
+                <div class="input-with-prefix">
+                  <span class="input-prefix">$</span>
+                  <input type="number" id="service-rate-input" placeholder="75" min="1" />
+                </div>
+                <span class="rate-suffix">/hr</span>
+              </div>
+            </div>
+            <div class="rate-field">
+              <label class="input-sublabel">Max Project Budget <span class="badge-cap">CAP</span></label>
+              <div class="input-row-inline">
+                <div class="input-with-prefix">
+                  <span class="input-prefix">$</span>
+                  <input type="number" id="max-budget-input" placeholder="5000" min="1" />
+                </div>
+                <span class="rate-suffix cap-hint">max</span>
+              </div>
+              <p class="cap-description">Clients cannot pay more than this</p>
+            </div>
+            <div class="rate-save-col">
+              <button class="btn-primary" id="btn-save-rate">Save Settings</button>
+            </div>
+          </div>
+          <div id="rate-saved-msg" class="rate-saved hidden">✓ Saved!</div>
+        </div>
+        <div id="portfolio-projects-grid" class="portfolio-grid mt-20"></div>
+        <div id="portfolio-empty" class="empty-state mt-20">
+          <div class="empty-icon">📬</div>
+          <h3>No projects yet</h3>
+          <p>Showcase your best work to attract clients</p>
+          <button class="btn-primary mt-20" id="btn-add-first-project">Add your first project</button>
+        </div>
+        <div id="modal-portfolio" class="modal-overlay hidden">
+          <div class="modal-box">
+            <div class="modal-header">
+              <h3>Add Portfolio Project</h3>
+              <button class="modal-close" data-modal="modal-portfolio">✕</button>
+            </div>
+            <div class="form-group"><label>Project Title</label><input type="text" id="proj-title" placeholder="e.g. E-commerce Website" /></div>
+            <div class="form-group"><label>Description</label><textarea id="proj-desc" placeholder="Describe the project..." rows="3"></textarea></div>
+            <div class="form-group"><label>Tech / Skills Used</label><input type="text" id="proj-skills" placeholder="e.g. React, Node.js" /></div>
+            <div class="modal-actions">
+              <button class="btn-ghost" data-modal="modal-portfolio">Cancel</button>
+              <button class="btn-primary" id="btn-save-portfolio-project">Add Project</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FREELANCER: SERVICES -->
+      <section id="view-services" class="view hidden">
+        <div class="view-header">
+          <h1>Subscription Plans</h1>
+          <p class="secondary-text">Choose a plan to boost your visibility and attract more clients</p>
+        </div>
+        <div class="plans-grid">
+          <div class="plan-card" id="plan-basic">
+            <div class="plan-current-badge hidden" id="plan-basic-badge">Current Plan</div>
+            <div class="plan-icon">🛡</div>
+            <div><div class="plan-name">Basic</div><div class="plan-price free">Free</div></div>
+            <ul class="plan-features"><li>✓ Standard marketplace listing</li><li>✓ Portfolio builder</li><li>✓ Basic analytics</li></ul>
+            <button class="btn-ghost plan-btn" id="btn-plan-basic" disabled>Active</button>
+          </div>
+          <div class="plan-card" id="plan-gold">
+            <div class="plan-current-badge hidden" id="plan-gold-badge">Current Plan</div>
+            <div class="plan-icon">👑</div>
+            <div><div class="plan-name">Gold</div><div class="plan-price gold-price">$29/mo</div></div>
+            <ul class="plan-features"><li>✓ Higher search ranking</li><li>✓ Increased client visibility</li><li>✓ Priority in marketplace</li><li>✓ Advanced analytics</li></ul>
+            <button class="btn-primary plan-btn" id="btn-plan-gold">Upgrade to Gold</button>
+          </div>
+          <div class="plan-card" id="plan-platinum">
+            <div class="plan-current-badge hidden" id="plan-platinum-badge">Current Plan</div>
+            <div class="plan-icon">🔵</div>
+            <div><div class="plan-name">Platinum</div><div class="plan-price platinum-price">$79/mo</div></div>
+            <ul class="plan-features"><li>✓ Verified blue tick badge</li><li>✓ Highest search ranking</li><li>✓ Maximum client visibility</li><li>✓ Featured in top results</li><li>✓ Priority support</li></ul>
+            <button class="btn-primary plan-btn" id="btn-plan-platinum">Upgrade to Platinum</button>
+          </div>
+        </div>
+        <div class="mt-40">
+          <div class="section-title-row"><span>📣</span><h2>Sponsored Portfolio</h2></div>
+          <p class="secondary-text mb-20">Pay to display your portfolio as a sponsored result at the top of the marketplace</p>
+          <div class="sponsored-grid">
+            <div class="sponsored-card"><div class="sponsored-icon">📣</div><div class="sponsored-duration">1 Week</div><div class="sponsored-price">$15</div><div class="sponsored-desc">Sponsored placement for 7 days</div><button class="btn-primary" onclick="handleSponsor(7,15)">Promote Now</button></div>
+            <div class="sponsored-card"><div class="sponsored-icon">📣</div><div class="sponsored-duration">2 Weeks</div><div class="sponsored-price">$25</div><div class="sponsored-desc">Sponsored placement for 14 days</div><button class="btn-primary" onclick="handleSponsor(14,25)">Promote Now</button></div>
+            <div class="sponsored-card"><div class="sponsored-icon">📣</div><div class="sponsored-duration">1 Month</div><div class="sponsored-price">$40</div><div class="sponsored-desc">Sponsored placement for 30 days</div><button class="btn-primary" onclick="handleSponsor(30,40)">Promote Now</button></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FREELANCER: TRANSACTIONS -->
+      <section id="view-fl-transactions" class="view hidden">
+        <div class="tab-header">
+          <button class="tab-btn active" data-tab="fl-active">Active Projects (<span id="fl-active-count">0</span>)</button>
+          <span class="tab-divider">|</span>
+          <button class="tab-btn" data-tab="fl-completed">Completed (<span id="fl-completed-count">0</span>)</button>
+        </div>
+        <div id="fl-active-list" class="tab-content active mt-20"></div>
+        <div id="fl-completed-list" class="tab-content hidden mt-20"></div>
+      </section>
+
+      <!-- CLIENT: MARKETPLACE -->
+      <section id="view-marketplace" class="view hidden">
+        <div class="stats-grid four-col mb-30">
+          <div class="stat-card"><div class="stat-icon purple">👥</div><div class="stat-label">Freelancers Hired</div><div class="stat-value" id="cl-hired">0</div></div>
+          <div class="stat-card"><div class="stat-icon blue">🕐</div><div class="stat-label">Active Projects</div><div class="stat-value" id="cl-active">0</div></div>
+          <div class="stat-card"><div class="stat-icon green">☆</div><div class="stat-label">Completed</div><div class="stat-value" id="cl-completed">0</div></div>
+          <div class="stat-card"><div class="stat-icon pink">％</div><div class="stat-label">Loyalty Discount</div><div class="stat-value" id="cl-discount">0%</div><div class="stat-sub" id="cl-discount-hint"></div></div>
+        </div>
+        <h2 class="section-heading">Marketplace</h2>
+        <div id="freelancer-grid" class="freelancer-grid"></div>
+      </section>
+
+      <!-- CLIENT: TRANSACTIONS -->
+      <section id="view-cl-transactions" class="view hidden">
+        <div class="tab-header">
+          <button class="tab-btn active" data-tab="cl-active">Active Projects (<span id="cl-active-count">0</span>)</button>
+          <span class="tab-divider">|</span>
+          <button class="tab-btn" data-tab="cl-completed">Completed (<span id="cl-completed-count">0</span>)</button>
+        </div>
+        <div id="cl-active-list" class="tab-content active mt-20"></div>
+        <div id="cl-completed-list" class="tab-content hidden mt-20"></div>
+      </section>
+
+      <!-- ADMIN: PANEL -->
+      <section id="view-admin" class="view hidden">
+        <div class="view-header-row">
+          <div>
+            <div class="admin-header-icon">🛡</div>
+            <h1>Admin Dashboard</h1>
+            <p class="secondary-text">Manage freelancers &amp; platform</p>
+          </div>
+        </div>
+        <div class="stats-grid three-col mb-30">
+          <div class="stat-card"><div class="stat-icon purple">👥</div><div class="stat-label">Total Freelancers</div><div class="stat-value" id="admin-total-fl">0</div></div>
+          <div class="stat-card"><div class="stat-icon gold">♛</div><div class="stat-label">Total Transactions</div><div class="stat-value" id="admin-total-tx">0</div></div>
+          <div class="stat-card"><div class="stat-icon green">☆</div><div class="stat-label">Platform Revenue</div><div class="stat-value" id="admin-revenue">$0</div></div>
+        </div>
+        <h2 class="section-heading">Freelancer Management</h2>
+        <div id="admin-fl-list" class="admin-list"></div>
+      </section>
+
+      <!-- HIRE MODAL -->
+      <div id="modal-hire" class="modal-overlay hidden">
+        <div class="modal-box">
+          <div class="modal-header">
+            <h3>Hire <span id="hire-name"></span></h3>
+            <button class="modal-close" data-modal="modal-hire">✕</button>
+          </div>
+          <div id="hire-cap-notice" class="cap-notice hidden">
+            <span>🔒</span><span id="hire-cap-text"></span>
+          </div>
+          <div class="form-group">
+            <label>Project Name</label>
+            <input type="text" id="hire-project-name" placeholder="e.g. Landing Page Redesign" />
+          </div>
+          <div class="form-group">
+            <label>Budget ($) <span id="hire-budget-hint" class="input-hint"></span></label>
+            <input type="number" id="hire-budget" placeholder="e.g. 1500" min="1" />
+            <div id="hire-budget-error" class="field-error hidden"></div>
+          </div>
+          <div class="form-group">
+            <label>Description</label>
+            <textarea id="hire-desc" placeholder="Describe what you need..." rows="3"></textarea>
+          </div>
+          <div class="modal-actions">
+            <button class="btn-ghost" data-modal="modal-hire">Cancel</button>
+            <button class="btn-primary" id="btn-confirm-hire">Confirm &amp; Pay into Escrow</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- CHAT PANEL -->
+      <div id="chat-backdrop" class="chat-backdrop hidden"></div>
+      <div id="chat-panel" class="chat-panel hidden">
+        <div class="chat-header">
+          <div class="chat-header-info">
+            <div class="chat-avatar" id="chat-avatar">?</div>
+            <div>
+              <div class="chat-with-name" id="chat-with-name">—</div>
+              <div class="chat-project-label" id="chat-project-label">—</div>
+            </div>
+          </div>
+          <button class="chat-close-btn" id="btn-close-chat">✕</button>
+        </div>
+        <div class="chat-messages" id="chat-messages">
+          <div class="chat-empty-msg">No messages yet.<br/>Start the conversation! 👋</div>
+        </div>
+        <div class="chat-input-area">
+          <input type="text" id="chat-input" placeholder="Type a message…" maxlength="500" autocomplete="off" />
+          <button class="chat-send-btn" id="btn-send-chat">➤</button>
+        </div>
+      </div>
+
+      <!-- NOTIFICATION BELL -->
+      <div class="notif-bell" id="notif-bell">
+        <span class="bell-icon">🔔</span>
+        <span class="notif-badge hidden" id="notif-badge">0</span>
+        <div class="notif-dropdown hidden" id="notif-dropdown">
+          <div class="notif-header">Notifications</div>
+          <div id="notif-list"><p class="secondary-text p-10">No new notifications</p></div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="app.js"></script>
+</body>
+</html>
